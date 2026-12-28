@@ -96,7 +96,7 @@ https://api.appledb.dev/ios/%@;%@.json
 | `Dopamine-CN-3.0.13-5b1d2c1.ipa` | 55,902,457 B |
 | `Dopamine-CN-3.0.13-5b1d2c1.tipa` | 55,902,457 B |
 
-已从产物中解包核对：`KernelIndex.plist` 为 schema 2、5,468 条、181 设备、0 跳过（4,892,462 B）；`bootstrap_1800.tar.zst`（20,792,571 B）、`bootstrap_1900.tar.zst`（20,772,810 B）、`sileo.deb`、`zebra.deb` 均在 bundle 内；二进制含 `Downloading Kernel (CN direct)` 补丁标记。
+已从产物中解包核对：`KernelIndex.plist` 为 schema 2（旧版，已作废）、5,468 条、181 设备、0 跳过（4,892,462 B）；`bootstrap_1800.tar.zst`（20,792,571 B）、`bootstrap_1900.tar.zst`（20,772,810 B）、`sileo.deb`、`zebra.deb` 均在 bundle 内；二进制含 `Downloading Kernel (CN direct)` 补丁标记。
 
 国内直连实测（显式绕过本机应用层代理）：用产物索引里的 `iPhone15,3|23A355`（iOS 26.0.1）向 Apple CDN 发 3 个 Range，全部 `HTTP 206`，kernel 19,901,404 B / 2.59 s，sptm / txm 各 171,313 / 160,451 B，CRC32 三条全对。
 
