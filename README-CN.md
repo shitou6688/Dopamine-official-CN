@@ -10,7 +10,7 @@
 
 | 能力 | 来源 | 作用 |
 | --- | --- | --- |
-| 构建期 `KernelIndex.plist`（全量约 5468 条） | 本仓库 CN 版 | 命中即只访问 Apple CDN，国内普通签名免代理 |
+| 构建期 `KernelIndex.plist`（全量约 5633 条） | 本仓库 CN 版 | 命中即只访问 Apple CDN，国内普通签名免代理 |
 | 加固版 `libgrabkernel2.a` / `libpartial.a` | 朋友修复版 | 索引未命中时运行时动态解析，新固件无需重打包也能尝试 |
 | `Accept-Encoding: identity`、Safari UA、`If-Range`/ETag、200 响应裁剪、短读拒绝、每候选重试 3 次 | 朋友版（L2）+ 已同步进 L1 | 弱网与 CDN 边缘更稳 |
 | `BuildManifest` SHA 摘要 / ZIP CRC32 / SHA-256 | 两边 | 损坏数据不落盘 |
@@ -48,7 +48,7 @@ https://api.appledb.dev/ios/%@;%@.json
 | `Dopamine-CN-3.0.13-<hash>.ipa` / `.tipa` | 只向 `updates.cdn-apple.com` 发 3 个 HTTP Range（约 20 MB），**不访问 appledb.dev，不需要代理** | 通用包，覆盖所有支持越狱的机型/系统 |
 | `Dopamine-CN-...-OFFLINE-<机型>-<Build>.ipa` / `.tipa` | **零联网下载**，内核三件套已内置 | 仅该机型 + 该 Build，不能跨设备 |
 
-`coverage=all`（默认）内置全量索引：5,468 条 `<机型>|<Build>`、181 个设备标识、索引约 4.89 MB，覆盖上游 `-versionSupportString` 声明的 iOS/iPadOS 15.0–18.7.1 与 A12/A13 的 26.0–26.0.1。
+`coverage=all`（默认）内置全量索引：约 5,633 条 `<机型>|<Build>`（ipsw.me 逐机型目录 + AppleDB 正式版补齐 ipsw.me 未逐机型列出的组合，如 15.7.1 / 18.6.1 的部分机型；选核仍按 boardconfig 精确匹配）、181 个设备标识、索引约 5.3 MB，覆盖上游 `-versionSupportString` 声明的 iOS/iPadOS 15.0–18.7.1 与 A12/A13 的 26.0–26.0.1。
 
 `.ipa` 给普通签名/侧载，`.tipa` 给 TrollStore。两者内容一致，仅扩展名不同。（TrollStore 安装时上游本来就直接读系统 kernelcache，不存在下载问题。）
 
